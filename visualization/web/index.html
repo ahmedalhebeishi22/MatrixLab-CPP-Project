@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>MatrixLab Visual Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#workspace">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none"><path d="M10 8H7v20h3m16-20h3v20h-3" stroke="currentColor" stroke-width="1.5"/><path d="M13 13h3v3h-3zm7 0h3v3h-3zm-7 7h3v3h-3zm7 0h3v3h-3z" fill="currentColor"/></svg>
+        </span>
+        <span>MatrixLab <small>Visual Studio</small></span>
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="#workspace" data-route="workspace">Workspace</a>
+        <a href="#transform" data-route="transform">Vehicle transform</a>
+        <a href="#verification" data-route="verification">Verification</a>
+      </nav>
+      <span class="engine-status" id="engine-status"><span class="status-dot"></span><span>Connecting</span></span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="workspace" class="page">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">MATRIX CALCULATOR</p>
+          <h1>Matrix Workspace</h1>
+          <p class="subtitle">Edit real or complex matrices and calculate with the C++ engine.</p>
+        </div>
+        <div class="heading-actions">
+          <label class="select-wrap"><span class="sr-only">Example preset</span>
+            <select id="presets"><option value="">Load an example</option></select>
+          </label>
+          <button class="button secondary" id="reset-workspace" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="operation-panel">
+        <div class="section-label" id="operator-label">Operation</div>
+        <div class="operations" role="group" aria-labelledby="operator-label">
+          <button type="button" data-op="+"><span aria-hidden="true">+</span>Add</button>
+          <button type="button" data-op="-"><span aria-hidden="true">−</span>Subtract</button>
+          <button type="button" data-op="*"><span aria-hidden="true">×</span>Multiply</button>
+          <button type="button" data-op="T"><span aria-hidden="true">T</span>Transpose</button>
+          <button type="button" data-op="^"><span aria-hidden="true">^</span>Power</button>
+          <button type="button" data-op="D"><span aria-hidden="true">D</span>Determinant</button>
+          <button type="button" data-op="I"><span aria-hidden="true">I</span>Inverse</button>
+          <button type="button" data-op="/"><span aria-hidden="true">÷</span>Divide</button>
+        </div>
+      </div>
+
+      <form id="calculator" class="workspace-grid" novalidate>
+        <div class="input-stack">
+          <div class="matrix-pair" id="matrix-pair">
+            <section id="matrix-a" class="panel matrix-editor" aria-label="Matrix A"></section>
+            <section id="matrix-b" class="panel matrix-editor" aria-label="Matrix B"></section>
+          </div>
+          <section class="panel exponent-panel" id="power-panel" hidden>
+            <label for="exponent">Exponent <small>Positive integer</small></label>
+            <input id="exponent" value="2" inputmode="numeric" autocomplete="off" spellcheck="false">
+          </section>
+          <div class="action-bar">
+            <div>
+              <p class="action-title" id="operation-title"></p>
+              <p class="muted" id="operation-hint"></p>
+            </div>
+            <button class="button primary" id="calculate" type="submit">Calculate <span aria-hidden="true">↵</span></button>
+          </div>
+        </div>
+        <section class="panel result-panel" aria-labelledby="result-heading" aria-busy="false">
+          <header class="panel-heading">
+            <div><p class="section-label">C++ OUTPUT</p><h2 id="result-heading">Result</h2></div>
+            <span id="result-shape" class="pill">—</span>
+          </header>
+          <div id="result-view" class="result-view" aria-live="polite"><p class="muted">Run a calculation to see the result.</p></div>
+          <div class="console-block">
+            <div class="console-heading">
+              <span class="section-label">Console format</span>
+              <button class="button compact" id="copy-result" type="button" disabled>Copy</button>
+            </div>
+            <pre id="console-output" tabindex="0" aria-label="Exact console output">—</pre>
+          </div>
+          <p id="result-status" class="result-status" role="status">Ready</p>
+        </section>
+      </form>
+      <div class="workspace-note">
+        <span><span class="note-dot"></span> Up to 100 × 100</span>
+        <span>Complex notation <code>2-3i</code></span>
+        <span class="shortcut">Calculate <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+      </div>
+    </section>
+
+    <section id="transform" class="page" hidden>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">COORDINATE LAB</p>
+          <h1>Vehicle Transform</h1>
+          <p class="subtitle">Rotate and scale a vehicle outline in the X–Y plane.</p>
+        </div>
+        <button type="button" class="button secondary" id="reset-transform">Reset transform</button>
+      </div>
+      <div class="transform-grid">
+        <section class="panel plot-panel" aria-labelledby="plot-heading">
+          <header class="panel-heading">
+            <h2 id="plot-heading">Vehicle coordinates</h2>
+            <div class="plot-legend"><span><i></i> Original</span><span><i></i> Transformed</span></div>
+          </header>
+          <div class="plot-wrap">
+            <svg id="vehicle-plot" viewBox="0 0 720 440" role="img" aria-labelledby="plot-title plot-description">
+              <title id="plot-title">Vehicle coordinate transformation</title>
+              <desc id="plot-description">Original and transformed vehicle outlines plotted on X and Y axes.</desc>
+              <g id="plot-axes" aria-hidden="true"></g>
+              <g id="original-outline" class="vehicle original"></g>
+              <g id="transformed-outline" class="vehicle transformed"></g>
+            </svg>
+          </div>
+          <p id="transform-status" class="result-status" role="status">Ready</p>
+        </section>
+        <section class="panel transform-controls" aria-labelledby="controls-heading">
+          <header class="panel-heading"><h2 id="controls-heading">Transform controls</h2></header>
+          <div class="controls-body">
+            <div class="range-label"><label for="rotation">Rotation</label><output id="rotation-value" for="rotation">30°</output></div>
+            <input id="rotation" type="range" min="-180" max="180" value="30" step="1">
+            <div class="range-ends"><span>−180°</span><span>180°</span></div>
+            <div class="range-label"><label for="scale">Uniform scale</label><output id="scale-value" for="scale">1.25×</output></div>
+            <input id="scale" type="range" min="0.25" max="2" value="1.25" step="0.05">
+            <div class="range-ends"><span>0.25×</span><span>2.00×</span></div>
+            <div class="transform-matrix">
+              <div class="section-label">Transformation matrix</div>
+              <pre id="transform-matrix">—</pre>
+              <p class="muted">P′ = M × P. Each column of P is an (x, y) point. Positive angles rotate counterclockwise about the origin.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="panel coordinate-panel" aria-labelledby="coordinates-heading">
+        <header class="panel-heading"><h2 id="coordinates-heading">Outline coordinates</h2><span class="pill">X, Y</span></header>
+        <div class="table-scroll" role="region" aria-label="Scrollable outline coordinates" tabindex="0">
+          <table><thead><tr><th scope="col">Point</th><th scope="col">Original X</th><th scope="col">Original Y</th><th scope="col">Transformed X</th><th scope="col">Transformed Y</th></tr></thead><tbody id="coordinates"></tbody></table>
+        </div>
+      </section>
+    </section>
+
+    <section id="verification" class="page" hidden>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">ENGINE VALIDATION</p>
+          <h1>Verification Center</h1>
+          <p class="subtitle">Coverage from tests run against the active C++ executable.</p>
+        </div>
+        <span class="pill" id="verification-status" role="status">Awaiting test run</span>
+      </div>
+      <div id="coverage" class="coverage-grid" aria-live="polite"></div>
+      <div class="verification-grid">
+        <section class="panel demo-panel" aria-labelledby="demo-heading">
+          <header class="panel-heading"><h2 id="demo-heading">Demonstration cases</h2></header>
+          <div class="demo-content">
+            <label for="demos" class="section-label">Test case</label>
+            <select id="demos"><option value="">Select a case</option></select>
+            <pre id="demo-input" aria-label="Test input"></pre>
+            <div class="demo-values">
+              <div><span class="section-label">Expected</span><pre id="demo-expected">—</pre></div>
+              <div><span class="section-label">Actual</span><pre id="demo-actual">—</pre></div>
+            </div>
+            <div class="demo-actions">
+              <button class="button primary" id="run-demo" type="button" disabled>Run test</button>
+              <button class="button secondary" id="load-demo" type="button" disabled>Open in workspace</button>
+              <span id="demo-status" role="status"></span>
+            </div>
+          </div>
+        </section>
+        <section class="panel evidence-panel" aria-labelledby="evidence-heading">
+          <header class="panel-heading"><h2 id="evidence-heading">Test runner output</h2></header>
+          <div id="evidence" class="evidence"><p class="muted">Test output appears after the runners finish.</p></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><span>MatrixLab Visual Studio</span><span>Local workstation · C++17</span></footer>
+</body>
+</html>
