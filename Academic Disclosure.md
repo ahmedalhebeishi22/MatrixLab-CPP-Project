@@ -1,16 +1,5 @@
 # Academic Disclosure
 
-The printed course brief names GitHub Copilot as the permitted AI tool for
-project assistance. The project requester reported that the instructor and
-teaching assistant approved an exception for Codex. The team should confirm the scope of that exception and course
-staff acceptance of centrally prepared reference tests before submission.
+The course brief specifies GitHub Copilot. The team leader reports faculty approval for Codex assistance. Codex assisted with C++ implementation, testing, verification, documentation and the optional HTML visualization.
 
-Codex assisted with the existing implementation, test generation, review,
-verification, and documentation. The five named reference test programs in
-this package were centrally prepared with Codex assistance and passed the
-technical checks. The work distribution separates assigned roles, confirmed
-student-written contributions, and reference-test results.
-
-Record only work each student can confirm, and describe the AI assistance
-accurately in the design and video evidence. Ahmed manages the archive and
-collects the records of each student's confirmed work and demonstration.
+The five centrally prepared reference tests passed technical checks. Assigned responsibilities are distinct from verified individual authorship; acceptance of the reference tests and the scope of the approval should be confirmed with course staff.
